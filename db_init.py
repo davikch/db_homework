@@ -30,7 +30,7 @@ PASSWORD = os.getenv("POSTGRES_PASSWORD")
 DB = os.getenv("POSTGRES_DB")
 USER = os.getenv("POSTGRES_USER")
 
-engine = create_engine(f"postgresql://{USER}:{PASSWORD}@localhost:5432/{DB}")
+engine = create_engine(f"postgresql://{USER}:{PASSWORD}@db:5432/{DB}")
 mapper_registry.metadata.create_all(engine)
 
 movie_columns = inspect(engine).get_columns("movies")
