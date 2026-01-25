@@ -1,2 +1,4 @@
 .env
 title.basics.tsv
+__pycache__
+*.csv
