@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ movie.title }}</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body { font-family: sans-serif; }
+        img { max-height: 500px; display: block; margin-bottom: 20px; }
+        p { margin: 5px 0; }
+        a { text-decoration: none; color: blue; }
+    </style>
+</head>
+<body>
+	<div class="movie-detail">
+	{% if movie.release_date %}
+	<h1>{{ movie.title }} {{ (movie.release_date.strftime('%Y')) }}</h1>
+	{% else %}
+	<h1>{{ movie.title }} </h1>
+	{% endif %}
+
+	{% if movie.posterURL %}
+		<img src="{{ movie.posterURL }}" alt="Poster">
+	{% else %}
+		<img src="{{ 'https://i.kym-cdn.com/photos/images/newsfeed/002/297/368/17f.jpg' }}" >
+	{% endif %}
+
+	{% if movie.runtimeMinutes %}
+	<p><strong>Runtime:</strong> {{ movie.runtimeMinutes }} minutes</p>
+	{% endif %}
+
+	{% if movie.wikipediaURL %}
+	<strong>Wikiedia:</strong>
+			<a href="{{ movie.wikipediaURL }}" target="_blank">{{ movie.wikipediaURL }}</a>
+	{% endif %}
+
+	{% if movie.overview %}
+	<strong>Overview:</strong> {{ movie.overview }}
+	{% endif %}
+
+	<p><a href="{{ url_for('index') }}">← Back to list</a></p>
+	</div>
+	</body>
+</html>

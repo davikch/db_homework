@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movies</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body { font-family: sans-serif; }
+        img { max-height: 200px; vertical-align: middle; }
+        li { margin-bottom: 10px; }
+        form { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+<h1>Movie List</h1>
+
+<!-- Search form -->
+<form method="POST" action="{{ url_for('index') }}">
+    <input type="text" name="search" placeholder="Search by title" value="{{ query }}">
+    <button type="submit">Search</button>
+</form>
+
+<!-- Movie list -->
+<ul>
+{% for movie in movies %}
+    <li>
+            <img src="{{ movie.posterURL if movie.posterURL else 'https://i.kym-cdn.com/photos/images/newsfeed/002/297/368/17f.jpg' }}" >
+        <a href="{{ url_for('movie_page', imdb_id=movie.imdb_id) }}">
+            {{ movie.title }} 
+			{% if movie.release_date %}
+				({{ movie.release_date.strftime('%Y') }})
+			{% endif %}
+        </a>
+    </li>
+{% else %}
+    <li>No movies found.</li>
+{% endfor %}
+</ul>
+</body>
+</html>
